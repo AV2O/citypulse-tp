@@ -5,43 +5,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Budget participatif — CityPulse</title>
-    <meta name="description" content="CityPulse, le mini journal local : infos utiles, articles et agenda du territoire.">
+    <meta name="description" content="Budget participatif : les 5 projets concrets retenus pour améliorer le quotidien et leur calendrier de réalisation en 2026.">
+    <meta name="theme-color" content="#1e6feb">
     <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
     <header>
         <div class="logo">
             <a href="index.html" class="brand" aria-label="Accueil CityPulse">
-                <img src="img/logo.svg" alt="logo CityPulse">
+                <img src="img/logo.svg" alt="" width="320" height="96">
                 <span class="brand-name">CityPulse</span>
             </a>
         </div>
         <div>
             <a href="contact.html" class="btn-primary">Proposer</a>
 
-            <input type="checkbox" id="menu-toggle" class="checkbox">
-            <label for="menu-toggle" class="btn-secondary">Menu</label>
-            <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Basculer le thème sombre">🌙</button>
+            <button type="button" id="menu-toggle" class="btn-secondary" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+            <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Activer le thème sombre" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
 
-            <nav class="nav-menu">
-                <label for="menu-toggle" class="menu-fermer" aria-label="Fermer le menu">✕</label>
+            <nav class="nav-menu" id="menu-principal" aria-label="Navigation principale">
+                <button type="button" id="menu-fermer" class="menu-fermer" aria-label="Fermer le menu"><span aria-hidden="true">✕</span></button>
                 <a href="index.html">Accueil</a>
                 <a href="agenda.html">Agenda</a>
-                <a href="articles.html">Articles</a>
+                <a href="articles.html" aria-current="page">Articles</a>
                 <a href="contact.html">Contact</a>
             </nav>
         </div>
     </header>
-    <main class="mainD">
+    <main id="contenu" tabindex="-1" class="mainD">
         <section class="c1">
             <h1>Budget participatif : 5 projets concrets retenus pour améliorer le quotidien</h1>
             <p>24 décembre 2025 - Par Rédaction CityPulse - Lecture : 6 min</p>
         </section>
         <article class="card c2">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
             <p>illustration de démonstration (TP) — remplacez si nécessaire.</p>
         </article>
         <article class="card2 c3">
@@ -88,20 +89,20 @@
                 locale à la rédaction de CityPulse.</p>
         </article>
         <article class="card2 c4">
-            <h3>A lire aussi</h3>
+            <h2>À lire aussi</h2>
             <p class="card1">Stationnement : ce qui change en 2026</p>
             <p class="card1">Circulation : conseils pour éviter les axes chargés</p>
             <p class="card1">Solidarité : point de collecte et besoin prioritaires</p>
         </article>
         <div class="card2 c5">
             <p>partager :
-                <button type="button" id="partage-email">Email</button>
-                <button type="button" id="partage-reseau">Réseau</button>
-                <button type="button" id="partage-lien">Lien</button>
+                <button type="button" id="partage-email" aria-label="Partager cet article par e-mail">Email</button>
+                <button type="button" id="partage-reseau" aria-label="Partager cet article sur un réseau">Réseau</button>
+                <button type="button" id="partage-lien" aria-label="Copier le lien de cet article">Lien</button>
             </p>
-            <p class="partage-retour" id="partage-retour" hidden>Lien copié !</p>
+            <p class="partage-retour" id="partage-retour" role="status" hidden>Lien copié !</p>
         </div>
-        <aside class="sidebar">
+        <aside class="sidebar" aria-label="Résumé et auteur">
             <section>
                 <h3>Résumé</h3>
                 <p>5 projets retenus ,mise en oeuvre par lots en 2026, priorité à l'utilité et à l'accessibilité.</p>
@@ -118,24 +119,24 @@
     <footer>
         <div class="tab">
             <div>
-                <h4>CityPulse</h4>
+                <p class="footer-titre"><strong>CityPulse</strong></p>
                 <p>Le mini local qui met en avant les infos utiles...</p>
             </div>
-            <nav>
-                <h4>Rubrique</h4>
+            <nav aria-label="Rubriques du pied de page">
+                <p class="footer-titre"><strong>Rubrique</strong></p>
                 <a href="index.html">Accueil</a>
                 <a href="articles.html">Articles</a>
                 <a href="agenda.html">Agenda</a>
                 <a href="contact.html">Contact</a>
             </nav>
-            <nav>
-                <h4>Rédaction</h4>
+            <nav aria-label="Rédaction du pied de page">
+                <p class="footer-titre"><strong>Rédaction</strong></p>
                 <a href="contact.html">Proposer une info</a>
                 <a href="contact.html">Signaler une erreur</a>
                 <a href="contact.html">Charte de publication</a>
             </nav>
         </div>
-        <span></span>
+        <span aria-hidden="true"></span>
         <p>© 2026 CityPulse — Infos locales.</p>
         <p class="mention-formation">Projet réalisé durant ma formation en développement web.</p>
         <p class="liens-legaux"><a href="politique-confidentialite.html">Politique de confidentialité</a> · <a href="rgpd.html">RGPD</a></p>

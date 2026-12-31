@@ -8,27 +8,53 @@
 
   // ===== Thème sombre (non effectué pendant le TP) =====
   var boutonTheme = document.getElementById("theme-toggle");
+  function lireTheme() {
+    try { return localStorage.getItem("citypulse-theme") === "sombre"; }
+    catch (e) { return false; }
+  }
   function appliquerTheme(sombre) {
     document.body.classList.toggle("dark", sombre);
-    if (boutonTheme) boutonTheme.textContent = sombre ? "☀️" : "🌙";
+    if (boutonTheme) {
+      boutonTheme.innerHTML = '<span aria-hidden="true">' + (sombre ? "☀️" : "🌙") + "</span>";
+      boutonTheme.setAttribute("aria-pressed", sombre ? "true" : "false");
+      boutonTheme.setAttribute("aria-label", sombre ? "Désactiver le thème sombre" : "Activer le thème sombre");
+    }
   }
-  appliquerTheme(localStorage.getItem("citypulse-theme") === "sombre");
+  appliquerTheme(lireTheme());
   if (boutonTheme) {
     boutonTheme.addEventListener("click", function () {
       var sombre = !document.body.classList.contains("dark");
       appliquerTheme(sombre);
-      localStorage.setItem("citypulse-theme", sombre ? "sombre" : "clair");
+      try { localStorage.setItem("citypulse-theme", sombre ? "sombre" : "clair"); } catch (e) {}
     });
   }
 
-  // ===== Menu mobile : fermeture au clic et à Échap =====
+  // ===== Menu : bouton ARIA, fermeture au clic, à la croix et à Échap =====
   var menuToggle = document.getElementById("menu-toggle");
-  if (menuToggle) {
-    document.querySelectorAll(".nav-menu a").forEach(function (lien) {
-      lien.addEventListener("click", function () { menuToggle.checked = false; });
+  var menuPrincipal = document.getElementById("menu-principal");
+  if (menuToggle && menuPrincipal) {
+    var definirMenu = function (ouvert) {
+      menuPrincipal.classList.toggle("ouverte", ouvert);
+      menuToggle.setAttribute("aria-expanded", ouvert ? "true" : "false");
+    };
+    menuToggle.addEventListener("click", function () {
+      definirMenu(!menuPrincipal.classList.contains("ouverte"));
+    });
+    var menuFermer = document.getElementById("menu-fermer");
+    if (menuFermer) {
+      menuFermer.addEventListener("click", function () {
+        definirMenu(false);
+        menuToggle.focus();
+      });
+    }
+    menuPrincipal.querySelectorAll("a").forEach(function (lien) {
+      lien.addEventListener("click", function () { definirMenu(false); });
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") menuToggle.checked = false;
+      if (e.key === "Escape" && menuPrincipal.classList.contains("ouverte")) {
+        definirMenu(false);
+        menuToggle.focus();
+      }
     });
   }
 
@@ -44,7 +70,8 @@
     retour.hidden = window.scrollY < 400;
   });
   retour.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduit ? "auto" : "smooth" });
   });
 
   // ===== Articles : recherche, filtres thématiques, tri, pagination =====
@@ -87,6 +114,8 @@
       if (aucun) aucun.hidden = liste.length !== 0;
       boutonsPage.forEach(function (bouton, index) {
         bouton.classList.toggle("active", index === page);
+        if (index === page) bouton.setAttribute("aria-current", "page");
+        else bouton.removeAttribute("aria-current");
         bouton.disabled = (index === 0 && page === 1) || (index === boutonsPage.length - 1 && page === pages);
       });
     }
@@ -97,7 +126,9 @@
         e.preventDefault();
         filtreActif = filtreActif === lien.dataset.filtre ? "" : lien.dataset.filtre;
         document.querySelectorAll("[data-filtre]").forEach(function (l) {
-          l.classList.toggle("filtre-actif", l.dataset.filtre === filtreActif && filtreActif !== "");
+          var actif = l.dataset.filtre === filtreActif && filtreActif !== "";
+          l.classList.toggle("filtre-actif", actif);
+          l.setAttribute("aria-pressed", actif ? "true" : "false");
         });
         page = 1;
         afficher();
@@ -156,9 +187,13 @@
     evenement.addEventListener("change", filtrerAgenda);
     document.querySelectorAll(".time-btn").forEach(function (bouton) {
       bouton.addEventListener("click", function () {
-        document.querySelectorAll(".time-btn").forEach(function (b) { b.classList.remove("active"); });
+        document.querySelectorAll(".time-btn").forEach(function (b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
         bouton.classList.add("active");
-        periode.value = bouton.textContent.trim() === "Suiv." ? "mois" : "semaine";
+        bouton.setAttribute("aria-pressed", "true");
+        periode.value = bouton.dataset.periode || "semaine";
         filtrerAgenda();
       });
     });
@@ -167,10 +202,17 @@
   // ===== Article : partage =====
   var retourPartage = document.getElementById("partage-retour");
   function copierLien() {
-    if (navigator.clipboard) {
+    function afficherRetour(texte) {
+      if (retourPartage) { retourPartage.textContent = texte; retourPartage.hidden = false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(window.location.href).then(function () {
-        if (retourPartage) retourPartage.hidden = false;
+        afficherRetour("Lien copié !");
+      }).catch(function () {
+        afficherRetour("Copie impossible : copiez l'adresse depuis la barre du navigateur.");
       });
+    } else {
+      afficherRetour("Copie impossible : copiez l'adresse depuis la barre du navigateur.");
     }
   }
   var btnLien = document.getElementById("partage-lien");
@@ -185,8 +227,11 @@
   var btnReseau = document.getElementById("partage-reseau");
   if (btnReseau) {
     btnReseau.addEventListener("click", function () {
-      if (navigator.share) navigator.share({ title: document.title, url: window.location.href });
-      else copierLien();
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: window.location.href }).catch(function (e) {
+          if (!e || e.name !== "AbortError") copierLien();
+        });
+      } else copierLien();
     });
   }
 
@@ -201,11 +246,18 @@
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: data
-      }).then(function () {
-        document.getElementById("contact-succes").hidden = false;
+      }).then(function (reponse) {
+        if (!reponse.ok) throw new Error("HTTP " + reponse.status);
+        var succes = document.getElementById("contact-succes");
+        succes.textContent = "Votre message a bien été envoyé !";
+        succes.classList.remove("erreur");
+        succes.hidden = false;
         form.reset();
       }).catch(function () {
-        alert("Envoi impossible, réessayez.");
+        var succes = document.getElementById("contact-succes");
+        succes.textContent = "Envoi impossible, réessayez.";
+        succes.classList.add("erreur");
+        succes.hidden = false;
       });
     });
   }

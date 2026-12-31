@@ -111,12 +111,12 @@ header .nav-menu {
     position: absolute;
 }
 
-header #menu-toggle:checked~.nav-menu {
+header .nav-menu.ouverte {
     right: 0;
     transform: translateX(0);
 }
 
-header #menu-toggle:checked~.nav-menu a {
+header .nav-menu.ouverte a {
     font-size: 2rem;
 }
 
@@ -318,7 +318,7 @@ p {
 
 .sidebar {
     display: grid;
-    grid-column: 1fr;
+    grid-template-columns: 1fr;
     gap: 1rem;
     margin-bottom: 3rem;
 }
@@ -751,7 +751,6 @@ form textarea {
         display: flex;
         flex-direction: row;
         justify-content: space-around;
-        flex: 200px 1 1;
         gap: 2rem;
 
         div,
@@ -1240,3 +1239,50 @@ footer>p,footer a{font-size:1rem;color:#d7dee9}
 body:not(.dark) footer>p,body:not(.dark) footer a{color:#334155}
 footer .liens-legaux a{white-space:nowrap}
 @media(max-width:767px){footer>p,footer .mention-formation,footer .liens-legaux{display:block;margin:4px 0}}
+
+/* ===== Accessibilité : contrastes, focus, cibles tactiles ===== */
+/* Lien d'évitement : visible uniquement au focus clavier */
+.lien-evitement{position:absolute;left:1rem;top:-100px;z-index:1001;background:var(--troisieme);color:var(--blanc);padding:.75rem 1.25rem;border-radius:0 0 8px 8px;font-weight:bold}
+.lien-evitement:focus{top:0}
+main:focus{outline:none}
+[hidden]{display:none!important}
+
+/* Menu fermé : hors tabulation et hors arbre d'accessibilité */
+header .nav-menu{visibility:hidden;transition:right 1s ease,transform 1s ease,visibility 0s linear 1s}
+header .nav-menu.ouverte{visibility:visible;transition:right 1s ease,transform 1s ease}
+.menu-fermer{display:block;align-self:flex-end;background:none;border:0;color:inherit;font-size:1.6rem;line-height:1;padding:8px 12px;min-width:44px;min-height:44px;cursor:pointer}
+#menu-toggle{cursor:pointer;font-family:inherit}
+
+/* Contrastes mode clair : le gris #808080 (3,5–3,95:1) passe en ardoise lisible */
+p,.card p,.carta p,.aide,.device .card ul li,footer .tab p{color:#475569}
+.time-btn,.btn-page{color:#475569}
+form option{color:#334155}
+input::placeholder,textarea::placeholder{opacity:1;color:#595959}
+.mention-formation,.legale-date{opacity:1}
+.legale-date{color:#475569}
+.footer-titre{font-size:1.5rem;font-weight:bold;padding:0;margin:1rem 0;color:#111827}
+body.dark .footer-titre{color:#e8ebf2}
+body.dark .legale-date{color:#aab3c5}
+body.dark input::placeholder,body.dark textarea::placeholder{color:#aab3c5}
+body.dark .form-succes{color:#7ee2a0}
+.form-succes.erreur{color:#b91c1c}
+body.dark .form-succes.erreur{color:#fca5a5}
+/* Liens dans le texte : soulignés, pas seulement la couleur */
+.legale-contenu a,.form-checkbox label a{text-decoration:underline}
+
+/* Cibles tactiles >= 44px */
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+header .logo a{min-height:44px}
+.time-btn,.btn-page{min-height:44px;min-width:44px;padding:.5rem 1rem;cursor:pointer;font-family:inherit}
+.carta a,.carta .etiquette,.card nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:60px;width:auto;padding:.25rem .75rem}
+.carta .etiquette{background-color:#E5EFFF;border-radius:20px;text-align:center;font-weight:500;font-size:1.2rem;border:1px solid #C6CDD7;margin:1rem 0 0 1rem;color:var(--noir)}
+body.dark .carta .etiquette{background-color:#22304d;color:#cfe0ff;border-color:#2c3444}
+footer nav a{display:flex;align-items:center;min-height:44px}
+.title a{display:inline-flex;align-items:center;min-height:44px}
+.liens-legaux a{display:inline-block;padding:.6rem .25rem}
+.card2 p button{min-height:44px;min-width:44px;cursor:pointer;font-family:inherit}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+footer nav{gap:0}

@@ -4,33 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page introuvable — CityPulse</title>
+    <meta name="description" content="Page introuvable sur CityPulse, le mini journal local. Retournez à l'accueil pour retrouver infos, articles et agenda.">
+    <meta name="theme-color" content="#1e6feb">
     <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
     <header>
         <div class="logo">
             <a href="index.html" class="brand" aria-label="Accueil CityPulse">
-                <img src="img/logo.svg" alt="logo CityPulse">
+                <img src="img/logo.svg" alt="" width="320" height="96">
                 <span class="brand-name">CityPulse</span>
             </a>
         </div>
         <div>
             <a href="contact.html" class="btn-primary">Proposer</a>
-            <input type="checkbox" id="menu-toggle" class="checkbox">
-            <label for="menu-toggle" class="btn-secondary">Menu</label>
-            <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Basculer le thème sombre">🌙</button>
-            <nav class="nav-menu">
-                <label for="menu-toggle" class="menu-fermer" aria-label="Fermer le menu">✕</label>
+            <button type="button" id="menu-toggle" class="btn-secondary" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+            <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Activer le thème sombre" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+            <nav class="nav-menu" id="menu-principal" aria-label="Navigation principale">
+                <button type="button" id="menu-fermer" class="menu-fermer" aria-label="Fermer le menu"><span aria-hidden="true">✕</span></button>
                 <a href="index.html">Accueil</a>
                 <a href="agenda.html">Agenda</a>
                 <a href="articles.html">Articles</a>
                 <a href="contact.html">Contact</a>
             </nav>
+            <nav aria-label="Rédaction du pied de page">
+                <p class="footer-titre"><strong>Rédaction</strong></p>
+                <a href="contact.html">Proposer une info</a>
+                <a href="contact.html">Signaler une erreur</a>
+                <a href="contact.html">Charte de publication</a>
+            </nav>
         </div>
     </header>
-    <main>
+    <main id="contenu" tabindex="-1">
         <section class="c1">
             <h1>Page introuvable</h1>
             <p>Cette page n'existe pas ou a été déplacée.</p>
@@ -40,18 +48,24 @@
     <footer>
         <div class="tab">
             <div>
-                <h4>CityPulse</h4>
+                <p class="footer-titre"><strong>CityPulse</strong></p>
                 <p>Le mini local qui met en avant les infos utiles...</p>
             </div>
-            <nav>
-                <h4>Rubrique</h4>
+            <nav aria-label="Rubriques du pied de page">
+                <p class="footer-titre"><strong>Rubrique</strong></p>
                 <a href="index.html">Accueil</a>
                 <a href="articles.html">Articles</a>
                 <a href="agenda.html">Agenda</a>
                 <a href="contact.html">Contact</a>
             </nav>
+            <nav aria-label="Rédaction du pied de page">
+                <p class="footer-titre"><strong>Rédaction</strong></p>
+                <a href="contact.html">Proposer une info</a>
+                <a href="contact.html">Signaler une erreur</a>
+                <a href="contact.html">Charte de publication</a>
+            </nav>
         </div>
-        <span></span>
+        <span aria-hidden="true"></span>
         <p>© 2026 CityPulse — Infos locales.</p>
         <p class="mention-formation">Projet réalisé durant ma formation en développement web.</p>
         <p class="liens-legaux"><a href="politique-confidentialite.html">Politique de confidentialité</a> · <a href="rgpd.html">RGPD</a></p>

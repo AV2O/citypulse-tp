@@ -5,45 +5,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Articles — CityPulse</title>
-    <meta name="description" content="CityPulse, le mini journal local : infos utiles, articles et agenda du territoire.">
+    <meta name="description" content="Tous les articles CityPulse : vie locale, culture, économie, éducation, transports et sport, avec recherche et filtres par thématique.">
+    <meta name="theme-color" content="#1e6feb">
     <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
     <header>
         <div class="logo">
             <a href="index.html" class="brand" aria-label="Accueil CityPulse">
-                <img src="img/logo.svg" alt="logo CityPulse">
+                <img src="img/logo.svg" alt="" width="320" height="96">
                 <span class="brand-name">CityPulse</span>
             </a>
         </div>
         <div>
             <a href="contact.html" class="btn-primary">Proposer</a>
 
-            <input type="checkbox" id="menu-toggle" class="checkbox">
-            <label for="menu-toggle" class="btn-secondary">Menu</label>
-            <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Basculer le thème sombre">🌙</button>
+            <button type="button" id="menu-toggle" class="btn-secondary" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+            <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Activer le thème sombre" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
 
-            <nav class="nav-menu">
-                <label for="menu-toggle" class="menu-fermer" aria-label="Fermer le menu">✕</label>
+            <nav class="nav-menu" id="menu-principal" aria-label="Navigation principale">
+                <button type="button" id="menu-fermer" class="menu-fermer" aria-label="Fermer le menu"><span aria-hidden="true">✕</span></button>
                 <a href="index.html">Accueil</a>
                 <a href="agenda.html">Agenda</a>
-                <a href="articles.html">Articles</a>
+                <a href="articles.html" aria-current="page">Articles</a>
                 <a href="contact.html">Contact</a>
             </nav>
         </div>
     </header>
-    <main class="mainB">
+    <main id="contenu" tabindex="-1" class="mainB">
         <section class="c1">
             <h1>Articles</h1>
             <p>Retrouvez les dernières infos, classées par
                 thématique. Filtrez par thématique ou cherchez un mot-clé.</p>
         </section>
-        <form class="c2">
+        <form class="c2" aria-label="Recherche et tri des articles">
             <label for="search">Rechercher</label>
-            <input type="text" id="search" placeholder="Ex: mobilité, culture, écoles...">
+            <input type="search" id="search" name="recherche" autocomplete="off" placeholder="Ex: mobilité, culture, écoles...">
 
             <label for="trier">Trier :</label>
             <select name="trier" id="trier">
@@ -51,99 +52,99 @@
                 <option value="Les plus lus">Les plus lus</option>
                 <option value="Temps de lecture">Temps de lecture</option>
             </select>
-            <p class="aucun-resultat" id="aucun-resultat" hidden>Aucun article ne correspond. Essayez un autre mot ou une autre thématique.</p>
+            <p class="aucun-resultat" id="aucun-resultat" role="status" hidden>Aucun article ne correspond. Essayez un autre mot ou une autre thématique.</p>
             <div>
                 <p>Thématiques :</p>
-                <nav>
-                    <a href="#" data-filtre="Vie locale">Vie locale</a>
-                    <a href="#" data-filtre="Culture">Culture</a>
-                    <a href="#" data-filtre="Économie">Économie</a>
-                    <a href="#" data-filtre="Éducation">Éducation</a>
-                    <a href="#" data-filtre="Transports">Transports</a>
-                    <a href="#" data-filtre="Sport">Sport</a>
+                <nav aria-label="Filtrer par thématique">
+                    <a href="#" data-filtre="Vie locale" aria-pressed="false">Vie locale</a>
+                    <a href="#" data-filtre="Culture" aria-pressed="false">Culture</a>
+                    <a href="#" data-filtre="Économie" aria-pressed="false">Économie</a>
+                    <a href="#" data-filtre="Éducation" aria-pressed="false">Éducation</a>
+                    <a href="#" data-filtre="Transports" aria-pressed="false">Transports</a>
+                    <a href="#" data-filtre="Sport" aria-pressed="false">Sport</a>
                 </nav>
             </div>
         </form>
         <article class="carta c3">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#" data-filtre="Vie locale">Vie locale</a>
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
+            <a href="#" data-filtre="Vie locale" aria-pressed="false">Vie locale</a>
             <h2>Budget participatif : les 5 projets retenus et le calendrier</h2>
             <p>Récapitulatif des projets financés en 2026 et des prochaines étapes.</p>
             <p>24 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
         <article class="carta c4">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#" data-filtre="Culture">Culture</a>
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
+            <a href="#" data-filtre="Culture" aria-pressed="false">Culture</a>
             <h2>Exposition : un parcours accessible pour petits et grands</h2>
             <p>Une sélection d'œuvres locales, avec médiation et horaires adaptés.</p>
             <p>22 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
         <article class="carta c5">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#" data-filtre="Économie">Économie</a>
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
+            <a href="#" data-filtre="Économie" aria-pressed="false">Économie</a>
             <h2>Commerces : horaires spéciaux des fêtes et services</h2>
             <p>Ouvertures, fermetures et permanences : l'essentiel en un coup d'œil.</p>
             <p>23 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
         <article class="carta c6">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#" data-filtre="Éducation">Éducation</a>
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
+            <a href="#" data-filtre="Éducation" aria-pressed="false">Éducation</a>
             <h2>Écoles : informations pratiques pour la reprise</h2>
             <p>Transport scolaire, cantine, inscriptions : ce qu'il faut retenir.</p>
             <p>23 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
         <article class="carta c7">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#" data-filtre="Transports">Transports</a>
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
+            <a href="#" data-filtre="Transports" aria-pressed="false">Transports</a>
             <h2>Circulation : conseils pour éviter les axes chargés</h2>
             <p>Périodes sensibles, itinéraires alternatifs et zones de stationnement.</p>
             <p>21 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
         <article class="carta c8">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#" data-filtre="Sport">Sport</a>
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
+            <a href="#" data-filtre="Sport" aria-pressed="false">Sport</a>
             <h2>Ateliers forme : inscriptions ouvertes pour janvier</h2>
             <p>Un programme progressif, accessible et convivial pour reprendre en douceur.</p>
             <p>20 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
         <article class="carta c9">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#" data-filtre="Vie locale">Vie locale</a>
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
+            <a href="#" data-filtre="Vie locale" aria-pressed="false">Vie locale</a>
             <h2>Solidarité : besoins prioritaires et points de collecte</h2>
             <p>Comment aider efficacement, où déposer et quelles priorités cette semaine.</p>
             <p>22 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
         <article class="carta c10">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#" data-filtre="Culture">Culture</a>
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
+            <a href="#" data-filtre="Culture" aria-pressed="false">Culture</a>
             <h2>Lecture publique : une soirée contes pour tous</h2>
             <p>Ambiance chaleureuse et sélection d'histoires locales et contemporaines.</p>
             <p>19 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
         <article class="carta c11">
-            <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#" data-filtre="Économie">Économie</a>
+            <img src="img/placeholder-16x9.svg" alt="" width="1600" height="900">
+            <a href="#" data-filtre="Économie" aria-pressed="false">Économie</a>
             <h2>Marché : producteurs, horaires et idées de panier</h2>
             <p>Produits de saison, idées recettes et bons plans pour consommer local.</p>
             <p>18 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
-        <nav class="btn-nav">
-            <button class="btn-page" aria-label="page articles précedent">Préc.</button>
-            <button class="btn-page" aria-label="page 1">1</button>
-            <button class="btn-page" aria-label="page 2">2</button>
-            <button class="btn-page" aria-label="page 3">3</button>
-            <button class="btn-page" aria-label="page articles suivant">Suiv.</button>
+        <nav class="btn-nav" aria-label="Pagination des articles">
+            <button type="button" class="btn-page" aria-label="Page précédente des articles">Préc.</button>
+            <button type="button" class="btn-page" aria-label="Page 1 des articles" aria-current="page">1</button>
+            <button type="button" class="btn-page" aria-label="Page 2 des articles">2</button>
+            <button type="button" class="btn-page" aria-label="Page 3 des articles">3</button>
+            <button type="button" class="btn-page" aria-label="Page suivante des articles">Suiv.</button>
         </nav>
-        <aside class="sidebar">
+        <aside class="sidebar" aria-label="Articles populaires et newsletter">
             <section>
                 <h3>Top lectures</h3>
                 <div class="card1">
@@ -167,24 +168,24 @@
     <footer>
         <div class="tab">
             <div>
-                <h4>CityPulse</h4>
+                <p class="footer-titre"><strong>CityPulse</strong></p>
                 <p>Le mini local qui met en avant les infos utiles...</p>
             </div>
-            <nav>
-                <h4>Rubrique</h4>
+            <nav aria-label="Rubriques du pied de page">
+                <p class="footer-titre"><strong>Rubrique</strong></p>
                 <a href="index.html">Accueil</a>
                 <a href="articles.html">Articles</a>
                 <a href="agenda.html">Agenda</a>
                 <a href="contact.html">Contact</a>
             </nav>
-            <nav>
-                <h4>Rédaction</h4>
+            <nav aria-label="Rédaction du pied de page">
+                <p class="footer-titre"><strong>Rédaction</strong></p>
                 <a href="contact.html">Proposer une info</a>
                 <a href="contact.html">Signaler une erreur</a>
                 <a href="contact.html">Charte de publication</a>
             </nav>
         </div>
-        <span></span>
+        <span aria-hidden="true"></span>
         <p>© 2026 CityPulse — Infos locales.</p>
         <p class="mention-formation">Projet réalisé durant ma formation en développement web.</p>
         <p class="liens-legaux"><a href="politique-confidentialite.html">Politique de confidentialité</a> · <a href="rgpd.html">RGPD</a></p>
