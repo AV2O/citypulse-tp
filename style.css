@@ -1288,3 +1288,5 @@ footer nav a{display:flex;align-items:center;min-height:44px}
 footer nav{gap:0}
 
 footer{gap:4px;padding:20px 16px 14px}footer .tab{gap:16px;margin-bottom:6px}footer nav{gap:4px}footer h4{margin:0 0 6px}footer span{margin:6px 0}
+
+footer .tab{gap:10px}footer nav{gap:2px}footer h4{font-size:20px;margin:0 0 6px}footer a{font-size:14px;line-height:1.4;padding:2px 0}footer p{font-size:14px;line-height:1.5}
