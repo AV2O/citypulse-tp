@@ -1232,3 +1232,11 @@ footer .liens-legaux a{text-decoration:underline;font-weight:600}
 footer{display:flex;flex-direction:column;gap:6px}
 footer .tab{margin-bottom:8px}
 footer span{margin:8px 0}
+
+footer>p,footer .mention-formation,footer .liens-legaux{display:inline-block;margin:0 8px;vertical-align:middle}
+footer{text-align:center}
+footer .tab{text-align:left}
+footer>p,footer a{font-size:1rem;color:#d7dee9}
+body:not(.dark) footer>p,body:not(.dark) footer a{color:#334155}
+footer .liens-legaux a{white-space:nowrap}
+@media(max-width:767px){footer>p,footer .mention-formation,footer .liens-legaux{display:block;margin:4px 0}}
