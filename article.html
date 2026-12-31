@@ -4,14 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Article</title>
+    <title>Budget participatif — CityPulse</title>
+    <meta name="description" content="CityPulse, le mini journal local : infos utiles, articles et agenda du territoire.">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
     <header>
         <div class="logo">
-            <a href="/" class="brand" aria-label="Accueil CityPulse">
+            <a href="index.html" class="brand" aria-label="Accueil CityPulse">
                 <img src="img/logo.svg" alt="logo CityPulse">
                 <span class="brand-name">CityPulse</span>
             </a>
@@ -21,6 +24,7 @@
 
             <input type="checkbox" id="menu-toggle" class="checkbox">
             <label for="menu-toggle" class="btn-secondary">Menu</label>
+            <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Basculer le thème sombre">🌙</button>
 
             <nav class="nav-menu">
                 <a href="index.html">Accueil</a>
@@ -32,14 +36,14 @@
     </header>
     <main class="mainD">
         <section class="c1">
-            <h1 tabindex="1">Budget participatif : 5 projets concrets retenus pour améliorer le quotidien</h1>
-            <p tabindex="2">24 décembre 2025 - Par Rédaction CityPulse - Lecture : 6 min</p>
+            <h1>Budget participatif : 5 projets concrets retenus pour améliorer le quotidien</h1>
+            <p>24 décembre 2025 - Par Rédaction CityPulse - Lecture : 6 min</p>
         </section>
-        <article class="card c2" tabindex="3">
+        <article class="card c2">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
             <p>illustration de démonstration (TP) — remplacez si nécessaire.</p>
         </article>
-        <article class="card2 c3" tabindex="4">
+        <article class="card2 c3">
             <p>En 2025, la commune expérimente une nouvelle façon d'impliquer les habitants dans le choix des projets.
 
                 Un budget participatif simple, transparent orienté vers des actions concrètes. Résultat : plusieurs
@@ -53,9 +57,9 @@
             <ul>
                 <li><span>Cheminements piétons sécurisés :</span> amélioration de la lisibilité, marquages et zone de
                     vigilance.</li>
-                <li><span>Îlots de fraicheur :</span> plantations d'essences adaptées, ombrage et bancs supplémentaires.
+                <li><span>Îlots de fraîcheur :</span> plantations d'essences adaptées, ombrage et bancs supplémentaires.
                 </li>
-                <li><span>Equipements sportifs de proximité :</span> agrés légers, parcours santé, signalétique.</li>
+                <li><span>Équipements sportifs de proximité :</span> agrès légers, parcours santé, signalétique.</li>
                 <li><span>Valorisation du patrimoine :</span> restauration de petits éléments et panneaux explicatifs.
                 </li>
                 <li><span>Coin lecture intergénérationnel :</span> mobilier, étagères, espace calme et accessible.</li>
@@ -64,7 +68,7 @@
                 agréable, plus inclusive — et de faire ensemble.</p>
             <h2>Comment ça va se dérouler en 2026</h2>
             <p>Le calendrier annoncé est volontairement simple : une phase préparation (études et consultations), une
-                phase réalisation par lots. Les premiers chantiers – ceux qui demandent moins d'études, démarent début
+                phase réalisation par lots. Les premiers chantiers – ceux qui demandent moins d'études, démarrent début
                 année. Les projets plus sensibles – notamment ceux touchant la circulation ou patrimoine – seront
                 plantés pour éviter les périodes de forte fréquentation.</p>
             <p>Trois principes de mise en oeuvre </p>
@@ -82,56 +86,56 @@
             <p>En attendant, vous pouvez consulter l'agenda des prochains échanges citoyens et proposer une information
                 locale à la rédaction de CityPulse.</p>
         </article>
-        <article class="card2 c4" tabindex="5">
+        <article class="card2 c4">
             <h3>A lire aussi</h3>
             <p class="card1">Stationnement : ce qui change en 2026</p>
             <p class="card1">Circulation : conseils pour éviter les axes chargés</p>
             <p class="card1">Solidarité : point de collecte et besoin prioritaires</p>
         </article>
-        <div class="card2 c5" tabindex="6">
+        <div class="card2 c5">
             <p>partager :
-                <button tabindex="7">Email</button>
-                <button tabindex="8">Réseau</button>
-                <button tabindex="9">Lien</button>
+                <button type="button" id="partage-email">Email</button>
+                <button type="button" id="partage-reseau">Réseau</button>
+                <button type="button" id="partage-lien">Lien</button>
             </p>
-            <p>Boutons non fonctionnels (présentation uniquement).</p>
+            <p class="partage-retour" id="partage-retour" hidden>Lien copié !</p>
         </div>
-        <aside class="sidebar" tabindex="10">
-            <section tabindex="11">
+        <aside class="sidebar">
+            <section>
                 <h3>Résumé</h3>
-                <p>5 projets retenus ,mise en oeuvre par lots en 2026, priorité à l'utilité et à l'accessiblilité.</p>
+                <p>5 projets retenus ,mise en oeuvre par lots en 2026, priorité à l'utilité et à l'accessibilité.</p>
             </section>
-            <section tabindex="12">
+            <section>
                 <h3>Auteur</h3>
                 <p>Rédaction CityPulse</p>
                 <p>Collectif éditorial. Pour proposer un sujet : formulaire de contact.</p>
-                <button class="btn-primary" tabindex="13" aria-label="Proposer">proposer</button>
+                <a class="btn-primary" href="contact.html">Proposer</a>
             </section>
         </aside>
     </main>
 
-    <footer tabindex="14">
+    <footer>
         <div class="tab">
             <div>
                 <h4>CityPulse</h4>
                 <p>Le mini local qui met en avant les infos utiles...</p>
             </div>
-            <nav tabindex="15">
+            <nav>
                 <h4>Rubrique</h4>
-                <a href="index.html" tabindex="16">Accueil</a>
-                <a href="articles.html" tabindex="17">Articles</a>
-                <a href="agenda.html" tabindex="18">Agenda</a>
-                <a href="contact.html" tabindex="19">Contact</a>
+                <a href="index.html">Accueil</a>
+                <a href="articles.html">Articles</a>
+                <a href="agenda.html">Agenda</a>
+                <a href="contact.html">Contact</a>
             </nav>
-            <nav tabindex="20">
+            <nav>
                 <h4>Rédaction</h4>
-                <a href="contact.html" tabindex="21">Proposer une info</a>
-                <a href="contact.html" tabindex="22">Signaler une erreur</a>
-                <a href="#" tabindex="23">Charte de publication</a>
+                <a href="contact.html">Proposer une info</a>
+                <a href="contact.html">Signaler une erreur</a>
+                <a href="contact.html">Charte de publication</a>
             </nav>
         </div>
         <span></span>
-        <p tabindex="24">© 2025 CityPulse — UI statique (TP HTML/CSS).</p>
+        <p>© 2026 CityPulse — Infos locales.</p>
     </footer>
 
 

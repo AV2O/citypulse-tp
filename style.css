@@ -1137,3 +1137,44 @@ form textarea {
         align-self: center;
     }
 }
+/* ===== Améliorations JS vanilla + finitions ===== */
+html,body{overflow-x:hidden}
+body{display:flex;flex-direction:column;min-height:100vh}
+main{flex:1 0 auto}
+footer{flex-shrink:0;margin-top:auto}
+img{max-width:100%;height:auto}
+.title{width:auto}
+form select,#search,input,textarea{padding:0.8rem 1.2rem;font-size:1.5rem;height:auto;min-height:42px}
+input::placeholder,textarea::placeholder{font-size:1.5rem;opacity:.65}
+.aide{font-size:1.3rem;color:grey;padding:0}
+.form-succes{color:#1a7f37;font-weight:bold}
+.aucun-resultat{font-size:1.5rem;padding:1rem}
+.filtre-actif{background-color:var(--troisieme)!important;color:var(--blanc)!important}
+.btn-page.active{background-color:var(--troisieme);color:var(--blanc)}
+.btn-page:disabled{opacity:.4}
+.retour-haut{position:fixed;right:1.6rem;bottom:1.6rem;width:48px;height:48px;border-radius:50%;border:1px solid #C6CDD7;background:var(--troisieme);color:var(--blanc);font-size:2rem;cursor:pointer;z-index:1000;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#theme-toggle{cursor:pointer}
+@media (max-width:767px){
+  .title{width:auto}
+  main{padding:1.2rem}
+  .btn{flex-wrap:wrap}
+}
+@media (min-width:768px){ .title{width:auto;max-width:738px} }
+@media (min-width:1024px){ main{width:auto} }
+
+/* ===== Thème sombre ===== */
+body.dark{background-color:#12151c;color:#e8ebf2}
+body.dark header{background-color:#1a1f2a;border-bottom-color:#2c3444}
+body.dark header .logo a,body.dark a,body.dark h1,body.dark h2,body.dark h3,body.dark h4{color:#e8ebf2}
+body.dark main{background-color:#12151c}
+body.dark .card,body.dark .carta,body.dark form,body.dark .card2{background-color:#1a1f2a;border-color:#2c3444}
+body.dark .card1,body.dark .sidebar section{border-color:#2c3444;background-color:#1a1f2a}
+body.dark .card1 p,body.dark .card2 p{color:#e8ebf2}
+body.dark p,body.dark footer a{color:#aab3c5}
+body.dark .btn-secondary{background-color:#1a1f2a;color:#e8ebf2;border-color:#2c3444}
+body.dark header .nav-menu{background:#1a1f2a}
+body.dark form select,body.dark #search,body.dark input,body.dark textarea{background-color:#12151c;color:#e8ebf2;border-color:#2c3444}
+body.dark form label{color:#e8ebf2}
+body.dark footer{border-top-color:#2c3444}
+body.dark .time-btn,body.dark .btn-page{background-color:#1a1f2a;border-color:#2c3444;color:#aab3c5}
+body.dark .card nav a,body.dark .carta a{background-color:#22304d;color:#cfe0ff;border-color:#2c3444}

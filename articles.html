@@ -4,14 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Articles</title>
+    <title>Articles — CityPulse</title>
+    <meta name="description" content="CityPulse, le mini journal local : infos utiles, articles et agenda du territoire.">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
     <header>
         <div class="logo">
-            <a href="/" class="brand" aria-label="Accueil CityPulse">
+            <a href="index.html" class="brand" aria-label="Accueil CityPulse">
                 <img src="img/logo.svg" alt="logo CityPulse">
                 <span class="brand-name">CityPulse</span>
             </a>
@@ -21,6 +24,7 @@
 
             <input type="checkbox" id="menu-toggle" class="checkbox">
             <label for="menu-toggle" class="btn-secondary">Menu</label>
+            <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Basculer le thème sombre">🌙</button>
 
             <nav class="nav-menu">
                 <a href="index.html">Accueil</a>
@@ -32,156 +36,155 @@
     </header>
     <main class="mainB">
         <section class="c1">
-            <h1 tabindex="1">Articles</h1>
-            <p tabindex="2">Retrouvez les dernières infos, classées par
-                thématique. Les filtres sont présentés à titre
-                visuel (TP sans JavaScript).</p>
+            <h1>Articles</h1>
+            <p>Retrouvez les dernières infos, classées par
+                thématique. Filtrez par thématique ou cherchez un mot-clé.</p>
         </section>
-        <form class="c2" tabindex="3">
+        <form class="c2">
             <label for="search">Rechercher</label>
-            <input type="text" id="search" placeholder="Ex: mobilité, culture, écoles..." tabindex="4">
+            <input type="text" id="search" placeholder="Ex: mobilité, culture, écoles...">
 
             <label for="trier">Trier :</label>
-            <select name="trier" id="trier" tabindex="5">
-                <option value="Les plus recent">Les plus recent</option>
+            <select name="trier" id="trier">
+                <option value="Les plus récents">Les plus récents</option>
                 <option value="Les plus lus">Les plus lus</option>
                 <option value="Temps de lecture">Temps de lecture</option>
             </select>
-            <p>La recherche n'est pas fontionnelle (présentation uniquement)</p>
+            <p class="aucun-resultat" id="aucun-resultat" hidden>Aucun article ne correspond. Essayez un autre mot ou une autre thématique.</p>
             <div>
                 <p>Thématiques :</p>
                 <nav>
-                    <a href="#" tabindex="6">Vie locale</a>
-                    <a href="#" tabindex="7">Culture</a>
-                    <a href="#" tabindex="8">Economie</a>
-                    <a href="#" tabindex="9">Education</a>
-                    <a href="#" tabindex="10">Transports</a>
-                    <a href="#" tabindex="11">Sport</a>
+                    <a href="#" data-filtre="Vie locale">Vie locale</a>
+                    <a href="#" data-filtre="Culture">Culture</a>
+                    <a href="#" data-filtre="Économie">Économie</a>
+                    <a href="#" data-filtre="Éducation">Éducation</a>
+                    <a href="#" data-filtre="Transports">Transports</a>
+                    <a href="#" data-filtre="Sport">Sport</a>
                 </nav>
             </div>
         </form>
-        <article class="carta c3" tabindex="12">
+        <article class="carta c3">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#">Vie local</a>
+            <a href="#" data-filtre="Vie locale">Vie locale</a>
             <h2>Budget participatif : les 5 projets retenus et le calendrier</h2>
             <p>Récapitulatif des projets financés en 2026 et des prochaines étapes.</p>
             <p>24 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
-        <article class="carta c4" tabindex="13">
+        <article class="carta c4">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#">Culture</a>
+            <a href="#" data-filtre="Culture">Culture</a>
             <h2>Exposition : un parcours accessible pour petits et grands</h2>
             <p>Une sélection d'œuvres locales, avec médiation et horaires adaptés.</p>
             <p>22 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
-        <article class="carta c5" tabindex="14">
+        <article class="carta c5">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#">Economie</a>
+            <a href="#" data-filtre="Économie">Économie</a>
             <h2>Commerces : horaires spéciaux des fêtes et services</h2>
             <p>Ouvertures, fermetures et permanences : l'essentiel en un coup d'œil.</p>
             <p>23 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
-        <article class="carta c6" tabindex="15">
+        <article class="carta c6">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#">Education</a>
+            <a href="#" data-filtre="Éducation">Éducation</a>
             <h2>Écoles : informations pratiques pour la reprise</h2>
             <p>Transport scolaire, cantine, inscriptions : ce qu'il faut retenir.</p>
             <p>23 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
-        <article class="carta c7" tabindex="16">
+        <article class="carta c7">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#">Transports</a>
+            <a href="#" data-filtre="Transports">Transports</a>
             <h2>Circulation : conseils pour éviter les axes chargés</h2>
             <p>Périodes sensibles, itinéraires alternatifs et zones de stationnement.</p>
             <p>21 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
-        <article class="carta c8" tabindex="17">
+        <article class="carta c8">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#">Sport</a>
+            <a href="#" data-filtre="Sport">Sport</a>
             <h2>Ateliers forme : inscriptions ouvertes pour janvier</h2>
             <p>Un programme progressif, accessible et convivial pour reprendre en douceur.</p>
             <p>20 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
-        <article class="carta c9" tabindex="18">
+        <article class="carta c9">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#">Vie locale</a>
+            <a href="#" data-filtre="Vie locale">Vie locale</a>
             <h2>Solidarité : besoins prioritaires et points de collecte</h2>
             <p>Comment aider efficacement, où déposer et quelles priorités cette semaine.</p>
             <p>22 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
-        <article class="carta c10" tabindex="19">
+        <article class="carta c10">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#">Culture</a>
+            <a href="#" data-filtre="Culture">Culture</a>
             <h2>Lecture publique : une soirée contes pour tous</h2>
             <p>Ambiance chaleureuse et sélection d'histoires locales et contemporaines.</p>
             <p>19 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
-        <article class="carta c11" tabindex="20">
+        <article class="carta c11">
             <img src="img/placeholder-16x9.svg" alt="Visuel d'illustration">
-            <a href="#">Economie</a>
+            <a href="#" data-filtre="Économie">Économie</a>
             <h2>Marché : producteurs, horaires et idées de panier</h2>
             <p>Produits de saison, idées recettes et bons plans pour consommer local.</p>
             <p>18 décembre 2025 </p>
             <p>Lecture : 3-5 min</p>
         </article>
         <nav class="btn-nav">
-            <button class="btn-page" tabindex="21" aria-label="page articles précedent">Préc.</button>
-            <button class="btn-page" tabindex="22" aria-label="page 1">1</button>
-            <button class="btn-page" tabindex="23" aria-label="page 2">2</button>
-            <button class="btn-page" tabindex="24" aria-label="page 3">3</button>
-            <button class="btn-page" tabindex="25" aria-label="page articles suivant">Suiv.</button>
+            <button class="btn-page" aria-label="page articles précedent">Préc.</button>
+            <button class="btn-page" aria-label="page 1">1</button>
+            <button class="btn-page" aria-label="page 2">2</button>
+            <button class="btn-page" aria-label="page 3">3</button>
+            <button class="btn-page" aria-label="page articles suivant">Suiv.</button>
         </nav>
-        <aside class="sidebar" tabindex="26">
+        <aside class="sidebar">
             <section>
                 <h3>Top lectures</h3>
-                <div class="card1" tabindex="27">
+                <div class="card1">
                     <p>Stationnement : ce qui change en 2026</p><span>19/12</span>
                 </div>
-                <div class="card1" tabindex="28">
+                <div class="card1">
                     <p>Agenda : les rendez-vous familiaux</p><span>17/12</span>
                 </div>
-                <div class="card1" tabindex="29">
+                <div class="card1">
                     <p>Commerces : services de proximité</p><span>14/12</span>
                 </div>
             </section>
             <section>
                 <h3>Newsletter</h3>
-                <p>Resevez un sélection d'infos utiles chaques semaine.</p>
-                <a class="btn-primary" href="contact.html" tabindex="30">Je m'inscris</a>
+                <p>Recevez une sélection d'infos utiles chaque semaine.</p>
+                <a class="btn-primary" href="contact.html">Je m'inscris</a>
             </section>
         </aside>
     </main>
 
-    <footer tabindex="31">
+    <footer>
         <div class="tab">
             <div>
                 <h4>CityPulse</h4>
                 <p>Le mini local qui met en avant les infos utiles...</p>
             </div>
-            <nav tabindex="32">
+            <nav>
                 <h4>Rubrique</h4>
-                <a href="index.html" tabindex="33">Accueil</a>
-                <a href="articles.html" tabindex="34">Articles</a>
-                <a href="agenda.html" tabindex="35">Agenda</a>
-                <a href="contact.html" tabindex="36">Contact</a>
+                <a href="index.html">Accueil</a>
+                <a href="articles.html">Articles</a>
+                <a href="agenda.html">Agenda</a>
+                <a href="contact.html">Contact</a>
             </nav>
-            <nav tabindex="37">
+            <nav>
                 <h4>Rédaction</h4>
-                <a href="contact.html" tabindex="38">Proposer une info</a>
-                <a href="contact.html" tabindex="39">Signaler une erreur</a>
-                <a href="#" tabindex="40">Charte de publication</a>
+                <a href="contact.html">Proposer une info</a>
+                <a href="contact.html">Signaler une erreur</a>
+                <a href="contact.html">Charte de publication</a>
             </nav>
         </div>
         <span></span>
-        <p tabindex="41">© 2025 CityPulse — UI statique (TP HTML/CSS).</p>
+        <p>© 2026 CityPulse — Infos locales.</p>
     </footer>
 
 </body>

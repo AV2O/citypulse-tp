@@ -4,14 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact</title>
+    <title>Contact — CityPulse</title>
+    <meta name="description" content="CityPulse, le mini journal local : infos utiles, articles et agenda du territoire.">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
     <header id="header">
         <div class="logo">
-            <a href="/" class="brand" aria-label="Accueil CityPulse">
+            <a href="index.html" class="brand" aria-label="Accueil CityPulse">
                 <img src="img/logo.svg" alt="logo CityPulse">
                 <span class="brand-name">CityPulse</span>
             </a>
@@ -21,6 +24,7 @@
 
             <input type="checkbox" id="menu-toggle" class="checkbox">
             <label for="menu-toggle" class="btn-secondary">Menu</label>
+            <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Basculer le thème sombre">🌙</button>
 
             <nav class="nav-menu">
                 <a href="index.html">Accueil</a>
@@ -32,54 +36,56 @@
     </header>
     <main class="mainC">
         <section class="c1">
-            <h1 tabindex="1">Contatct / Proposer une info</h1>
-            <p tabindex="2">Vous avez une information locale, un événement
+            <h1>Contact / Proposer une info</h1>
+            <p>Vous avez une information locale, un événement
                 ou une correction à signaler ? Envoyez-nous un
                 message. Les champs marqués "obligatoire"
                 doivent être renseignés.
             </p>
         </section>
-        <form class="c2" tabindex="3">
+        <form class="c2" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact">
+            <p hidden><label>Ne pas remplir : <input name="bot-field"></label></p>
             <label for="name">Nom (facultatif)</label>
-            <input name="name" id="H" type="text" placeholder="Entrer votre Nom" tabindex="4">
-            <legend>Indiquez le nom que nous pouvons citer si vous le souhaitez</legend>
+            <input name="name" id="name" type="text" placeholder="Entrer votre Nom">
+            <p class="aide">Indiquez le nom que nous pouvons citer si vous le souhaitez</p>
 
             <label for="mail">Email (obligatoire)</label>
-            <input name="mail" id="mail" type="text" placeholder="xyz@mail.fr" required tabindex="5">
-            <legend>Nous l'utilisons uniquement pour vous répondre</legend>
+            <input name="mail" id="mail" type="email" placeholder="xyz@mail.fr" required>
+            <p class="aide">Nous l'utilisons uniquement pour vous répondre</p>
 
             <label for="choix-message">Type de message (obligatoire)</label>
-            <select name="choix-message" id="choix-message" placeholder="Choisir..." tabindex="6">
+            <select name="choix-message" id="choix-message" placeholder="Choisir...">
                 <option value="proposer un article">Proposer un article</option>
-                <option value="propser un evenement">Proposer un événement</option>
+                <option value="proposer un evenement">Proposer un événement</option>
                 <option value="signaler">Signaler une erreur</option>
                 <option value="autre">Autre</option>
             </select>
 
             <label for="textarea">Message (obligatoire)</label>
             <textarea name="textarea" id="textarea" placeholder="Décrivez l'information : qui? quoi? quand? comment?"
-                required tabindex="7"></textarea>
-            <legend>Plus c'est précis, plus c'est simple à verifier et à publier</legend>
+                required></textarea>
+            <p class="aide">Plus c'est précis, plus c'est simple à vérifier et à publier</p>
 
             <div class="form-checkbox">
-                <input type="checkbox" name="collecte" id="collecte" required tabindex="8">
+                <input type="checkbox" name="collecte" id="collecte" required>
                 <label for="collecte">J'accepte la collecte de mes données personnelles afin d'être recontacté au sujet
                     de ce message</label>
             </div>
 
-            <button class="btn-primary" type="submit" tabindex="9">Envoyer</button>
-            <legend>Envoi non fonctionnel (TP sans back-end)</legend>
+            <button class="btn-primary" type="submit">Envoyer</button>
+            <p class="form-succes" id="contact-succes" hidden>Votre message a bien été envoyé !</p>
         </form>
-        <aside class="sidebar" tabindex="10">
-            <section class="card1" tabindex="11">
-                <h3>Coordonnées rédaction</h2>
+        <aside class="sidebar">
+            <section class="card1">
+                <h3>Coordonnées rédaction</h3>
                     <h4>CityPulse</h4>
                     <p>Rédaction locale — réponses sous 48h ouvrées.</p>
                     <p>Adresse : 12, rue des éditions, 89000 (exemple)</p>
                     <p>Horaires : lun-ven, 9h-12h / 14h-17h</p>
             </section>
-            <section class="card1" tabindex="12">
-                <h3>Avant d'envoyer</h2>
+            <section class="card1">
+                <h3>Avant d'envoyer</h3>
                     <ul>
                         <li>Donnez une date et un lieu précis.</li>
                         <li>Ajoutez un contact si l'événement nécessite une confirmation.</li>
@@ -89,28 +95,28 @@
         </aside>
     </main>
 
-    <footer tabindex="13">
+    <footer>
         <div class="tab">
             <div>
                 <h4>CityPulse</h4>
                 <p>Le mini local qui met en avant les infos utiles...</p>
             </div>
-            <nav tabindex="14">
+            <nav>
                 <h4>Rubrique</h4>
-                <a href="index.html" tabindex="15">Accueil</a>
-                <a href="articles.html" tabindex="16">Articles</a>
-                <a href="agenda.html" tabindex="17">Agenda</a>
-                <a href="contact.html" tabindex="18">Contact</a>
+                <a href="index.html">Accueil</a>
+                <a href="articles.html">Articles</a>
+                <a href="agenda.html">Agenda</a>
+                <a href="contact.html">Contact</a>
             </nav>
-            <nav tabindex="19">
+            <nav>
                 <h4>Rédaction</h4>
-                <a href="contact.html" tabindex="20">Proposer une info</a>
-                <a href="contact.html" tabindex="21">Signaler une erreur</a>
-                <a href="#" tabindex="22">Charte de publication</a>
+                <a href="contact.html">Proposer une info</a>
+                <a href="contact.html">Signaler une erreur</a>
+                <a href="contact.html">Charte de publication</a>
             </nav>
         </div>
         <span></span>
-        <p tabindex="23">© 2025 CityPulse — UI statique (TP HTML/CSS).</p>
+        <p>© 2026 CityPulse — Infos locales.</p>
     </footer>
 
 </body>
