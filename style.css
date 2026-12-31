@@ -1229,3 +1229,6 @@ footer .liens-legaux a{text-decoration:underline;font-weight:600}
 .mention-formation{margin:2px 0}
 .form-checkbox{flex-wrap:wrap}
 .form-checkbox label{flex:1;min-width:0;overflow-wrap:break-word}
+footer{display:flex;flex-direction:column;gap:6px}
+footer .tab{margin-bottom:8px}
+footer span{margin:8px 0}
