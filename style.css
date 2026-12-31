@@ -1219,3 +1219,13 @@ h1{font-size:2rem} h2{font-size:1.5rem} h3{font-size:1.2rem}
 .form-group.checkbox label,.form-checkbox label{font-size:.95rem;line-height:1.45;cursor:pointer}
 @media(max-width:767px){.page-legale{padding:100px 16px 40px}.legale-contenu h1{font-size:1.6rem}.legale-contenu h2{font-size:1.25rem}}
 @media(min-width:768px) and (max-width:1023px){.page-legale{padding:110px 24px 50px}}
+
+/* Footer propre et compact */
+footer{padding:28px 20px 18px}
+footer .tab{gap:20px;margin-bottom:14px}
+footer>p{margin:4px 0;text-align:center;font-size:.9rem}
+footer .liens-legaux{text-align:center;margin:6px 0 0;font-size:.9rem}
+footer .liens-legaux a{text-decoration:underline;font-weight:600}
+.mention-formation{margin:2px 0}
+.form-checkbox{flex-wrap:wrap}
+.form-checkbox label{flex:1;min-width:0;overflow-wrap:break-word}
